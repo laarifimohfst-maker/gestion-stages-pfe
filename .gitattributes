@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+# Preserve the original spacing of migrations already applied to local databases.
+backend/src/main/resources/db/migration/*.sql whitespace=-blank-at-eof

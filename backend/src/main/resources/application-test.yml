@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:stages;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: validate
+app:
+  jwt:
+    secret: ${TEST_JWT_SECRET}
+  admin:
+    email: ""
+    password: ""
+  storage:
+    type: local
+    local-path: ./target/test-resumes

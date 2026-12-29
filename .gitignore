@@ -1,0 +1,36 @@
+# Local configuration and credentials
+**/.env
+**/.env.*
+!**/.env.example
+*.local
+*.log
+*.pem
+*.key
+*.p12
+*.jks
+
+# Private uploads and local account information
+/backend/var/
+
+# Dependencies, builds and test output
+**/node_modules/
+**/target/
+**/dist/
+**/build/
+**/coverage/
+**/.cache/
+**/*.tsbuildinfo
+**/playwright-report/
+**/test-results/
+/frontend/docs/previews/
+
+# Editors and operating systems
+**/.idea/
+**/.vscode/
+**/.settings/
+**/.classpath
+**/.project
+**/.factorypath
+**/.DS_Store
+**/Thumbs.db
+**/Desktop.ini
