@@ -1,0 +1,3037 @@
+{
+  "info": {
+    "name": "Gestion stages PFE",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Exemples independants a executer selon le role connecte et les transitions autorisees. Les secrets restent locaux."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Authentification",
+      "item": [
+        {
+          "name": "Inscription STUDENT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/register",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@example.invalid\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Demo STUDENT\",\n  \"role\": \"STUDENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.environment.set('studentId', pm.response.json().id);",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 201",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/register",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"student@example.invalid\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Demo STUDENT\",\n  \"role\": \"STUDENT\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"email\": \"student@example.invalid\",\n  \"name\": \"Demo STUDENT\",\n  \"role\": \"STUDENT\",\n  \"status\": \"PENDING\",\n  \"profile\": {}\n}"
+            },
+            {
+              "name": "Exemple erreur de validation ou authentification",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/register",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"student@example.invalid\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Demo STUDENT\",\n  \"role\": \"STUDENT\"\n}"
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"timestamp\": \"2026-12-26T00:00:00Z\",\n  \"status\": 400,\n  \"message\": \"Donnees invalides\",\n  \"errors\": {\n    \"email\": \"must be a well-formed email address\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Inscription COMPANY",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/register",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"company@example.invalid\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Demo COMPANY\",\n  \"role\": \"COMPANY\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.environment.set('companyId', pm.response.json().id);",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 201",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/register",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"company@example.invalid\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Demo COMPANY\",\n  \"role\": \"COMPANY\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"email\": \"company@example.invalid\",\n  \"name\": \"Demo COMPANY\",\n  \"role\": \"COMPANY\",\n  \"status\": \"PENDING\",\n  \"profile\": {}\n}"
+            },
+            {
+              "name": "Exemple erreur de validation ou authentification",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/register",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"company@example.invalid\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Demo COMPANY\",\n  \"role\": \"COMPANY\"\n}"
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"timestamp\": \"2026-12-26T00:00:00Z\",\n  \"status\": 400,\n  \"message\": \"Donnees invalides\",\n  \"errors\": {\n    \"email\": \"must be a well-formed email address\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Connexion admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) pm.environment.set('accessToken', pm.response.json().accessToken);",
+                  "if (pm.response.code === 200) { const u=pm.response.json().user; const k={STUDENT:'studentId',COMPANY:'companyId',SUPERVISOR:'supervisorId'}[u.role]; if(k) pm.environment.set(k,u.id); }",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{password}}\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accessToken\": \"<JWT retourne par le serveur>\",\n  \"tokenType\": \"Bearer\",\n  \"expiresIn\": 3600,\n  \"user\": {\n    \"id\": 1,\n    \"email\": \"student@example.invalid\",\n    \"name\": \"Demo STUDENT\",\n    \"role\": \"STUDENT\",\n    \"status\": \"ACTIVE\",\n    \"profile\": {}\n  }\n}"
+            },
+            {
+              "name": "Exemple erreur de validation ou authentification",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{password}}\"\n}"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"timestamp\": \"2026-12-26T00:00:00Z\",\n  \"status\": 401,\n  \"message\": \"Identifiants invalides ou compte indisponible\",\n  \"errors\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Connexion student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@example.invalid\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) pm.environment.set('accessToken', pm.response.json().accessToken);",
+                  "if (pm.response.code === 200) { const u=pm.response.json().user; const k={STUDENT:'studentId',COMPANY:'companyId',SUPERVISOR:'supervisorId'}[u.role]; if(k) pm.environment.set(k,u.id); }",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"student@example.invalid\",\n  \"password\": \"{{password}}\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accessToken\": \"<JWT retourne par le serveur>\",\n  \"tokenType\": \"Bearer\",\n  \"expiresIn\": 3600,\n  \"user\": {\n    \"id\": 1,\n    \"email\": \"student@example.invalid\",\n    \"name\": \"Demo STUDENT\",\n    \"role\": \"STUDENT\",\n    \"status\": \"ACTIVE\",\n    \"profile\": {}\n  }\n}"
+            },
+            {
+              "name": "Exemple erreur de validation ou authentification",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"student@example.invalid\",\n  \"password\": \"{{password}}\"\n}"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"timestamp\": \"2026-12-26T00:00:00Z\",\n  \"status\": 401,\n  \"message\": \"Identifiants invalides ou compte indisponible\",\n  \"errors\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Connexion company",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"company@example.invalid\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) pm.environment.set('accessToken', pm.response.json().accessToken);",
+                  "if (pm.response.code === 200) { const u=pm.response.json().user; const k={STUDENT:'studentId',COMPANY:'companyId',SUPERVISOR:'supervisorId'}[u.role]; if(k) pm.environment.set(k,u.id); }",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"company@example.invalid\",\n  \"password\": \"{{password}}\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accessToken\": \"<JWT retourne par le serveur>\",\n  \"tokenType\": \"Bearer\",\n  \"expiresIn\": 3600,\n  \"user\": {\n    \"id\": 1,\n    \"email\": \"student@example.invalid\",\n    \"name\": \"Demo STUDENT\",\n    \"role\": \"STUDENT\",\n    \"status\": \"ACTIVE\",\n    \"profile\": {}\n  }\n}"
+            },
+            {
+              "name": "Exemple erreur de validation ou authentification",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"company@example.invalid\",\n  \"password\": \"{{password}}\"\n}"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"timestamp\": \"2026-12-26T00:00:00Z\",\n  \"status\": 401,\n  \"message\": \"Identifiants invalides ou compte indisponible\",\n  \"errors\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Connexion supervisor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"supervisor@example.invalid\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) pm.environment.set('accessToken', pm.response.json().accessToken);",
+                  "if (pm.response.code === 200) { const u=pm.response.json().user; const k={STUDENT:'studentId',COMPANY:'companyId',SUPERVISOR:'supervisorId'}[u.role]; if(k) pm.environment.set(k,u.id); }",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"supervisor@example.invalid\",\n  \"password\": \"{{password}}\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accessToken\": \"<JWT retourne par le serveur>\",\n  \"tokenType\": \"Bearer\",\n  \"expiresIn\": 3600,\n  \"user\": {\n    \"id\": 1,\n    \"email\": \"student@example.invalid\",\n    \"name\": \"Demo STUDENT\",\n    \"role\": \"STUDENT\",\n    \"status\": \"ACTIVE\",\n    \"profile\": {}\n  }\n}"
+            },
+            {
+              "name": "Exemple erreur de validation ou authentification",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"supervisor@example.invalid\",\n  \"password\": \"{{password}}\"\n}"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"timestamp\": \"2026-12-26T00:00:00Z\",\n  \"status\": 401,\n  \"message\": \"Identifiants invalides ou compte indisponible\",\n  \"errors\": {}\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Commun",
+      "item": [
+        {
+          "name": "Mon profil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"email\": \"student@example.invalid\",\n  \"name\": \"Profil fictif\",\n  \"role\": \"STUDENT\",\n  \"status\": \"ACTIVE\",\n  \"profile\": {\n    \"school\": \"Ecole fictive\",\n    \"specialization\": \"Java\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Modifier le profil",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Profil fictif\",\n  \"school\": \"Ecole fictive\",\n  \"specialization\": \"Java\",\n  \"sector\": \"IT\",\n  \"website\": \"https://example.invalid\",\n  \"department\": \"Informatique\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Profil fictif\",\n  \"school\": \"Ecole fictive\",\n  \"specialization\": \"Java\",\n  \"sector\": \"IT\",\n  \"website\": \"https://example.invalid\",\n  \"department\": \"Informatique\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"email\": \"student@example.invalid\",\n  \"name\": \"Profil fictif\",\n  \"role\": \"STUDENT\",\n  \"status\": \"ACTIVE\",\n  \"profile\": {\n    \"school\": \"Ecole fictive\",\n    \"specialization\": \"Java\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Changer le mot de passe (invalide le token)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me/password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"{{password}}\",\n  \"newPassword\": \"{{newPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 204",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me/password",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"currentPassword\": \"{{password}}\",\n  \"newPassword\": \"{{newPassword}}\"\n}"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Metadonnees CV autorise",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/resumes/students/{{studentId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/resumes/students/{{studentId}}"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"studentId\": 1,\n  \"originalName\": \"cv.pdf\",\n  \"size\": 1024,\n  \"updatedAt\": \"2026-12-26T00:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Telecharger CV autorise",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/resumes/students/{{studentId}}/download"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/resumes/students/{{studentId}}/download"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/pdf"
+                },
+                {
+                  "key": "Content-Disposition",
+                  "value": "attachment; filename=\"cv.pdf\""
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "[Contenu binaire du PDF prive]"
+            }
+          ]
+        },
+        {
+          "name": "Mes candidatures ou candidatures recues",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/applications?page=0&size=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/applications?page=0&size=20"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"content\": [\n    {\n      \"id\": 1,\n      \"studentId\": 1,\n      \"offerId\": 1,\n      \"motivation\": \"Projet de fin des etudes\",\n      \"status\": \"PENDING\",\n      \"createdAt\": \"2026-12-26T00:00:00Z\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 20,\n  \"totalElements\": 1,\n  \"totalPages\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Detail candidature",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/applications/{{applicationId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/applications/{{applicationId}}"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"studentId\": 1,\n  \"offerId\": 1,\n  \"motivation\": \"Projet de fin des etudes\",\n  \"status\": \"PENDING\",\n  \"createdAt\": \"2026-12-26T00:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mes stages ou stages affectes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/internships"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "if(pm.response.code===200 && pm.response.json().content.length) pm.environment.set('internshipId',pm.response.json().content[0].id);",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/internships"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"content\": [\n    {\n      \"id\": 1,\n      \"studentId\": 1,\n      \"applicationId\": 1,\n      \"supervisorId\": 3,\n      \"status\": \"NOT_STARTED\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 20,\n  \"totalElements\": 1,\n  \"totalPages\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Detail stage",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/internships/{{internshipId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/internships/{{internshipId}}"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"studentId\": 1,\n  \"applicationId\": 1,\n  \"supervisorId\": 3,\n  \"status\": \"NOT_STARTED\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Observations stage",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/internships/{{internshipId}}/follow-ups"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/internships/{{internshipId}}/follow-ups"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"content\": [\n    {\n      \"id\": 1,\n      \"internshipId\": 1,\n      \"authorId\": 3,\n      \"observation\": \"Avancement satisfaisant\",\n      \"createdAt\": \"2026-12-26T00:00:00Z\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 20,\n  \"totalElements\": 1,\n  \"totalPages\": 1\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Etudiant",
+      "item": [
+        {
+          "name": "Mon profil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/students/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/students/me"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"email\": \"student@example.invalid\",\n  \"name\": \"Profil fictif\",\n  \"role\": \"STUDENT\",\n  \"status\": \"ACTIVE\",\n  \"profile\": {\n    \"school\": \"Ecole fictive\",\n    \"specialization\": \"Java\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Modifier le profil",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/students/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Profil fictif\",\n  \"school\": \"Ecole fictive\",\n  \"specialization\": \"Java\",\n  \"sector\": \"IT\",\n  \"website\": \"https://example.invalid\",\n  \"department\": \"Informatique\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/students/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Profil fictif\",\n  \"school\": \"Ecole fictive\",\n  \"specialization\": \"Java\",\n  \"sector\": \"IT\",\n  \"website\": \"https://example.invalid\",\n  \"department\": \"Informatique\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"email\": \"student@example.invalid\",\n  \"name\": \"Profil fictif\",\n  \"role\": \"STUDENT\",\n  \"status\": \"ACTIVE\",\n  \"profile\": {\n    \"school\": \"Ecole fictive\",\n    \"specialization\": \"Java\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Offres publiees et recherche",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/offers?q=Java&location=Ville&specialization=Java&page=0&size=20&sort=id&direction=DESC"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/offers?q=Java&location=Ville&specialization=Java&page=0&size=20&sort=id&direction=DESC"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"content\": [\n    {\n      \"id\": 1,\n      \"companyId\": 2,\n      \"companyName\": \"Entreprise fictive\",\n      \"title\": \"Stage Java PFE\",\n      \"description\": \"Developpement backend fictif\",\n      \"location\": \"Ville fictive\",\n      \"specialization\": \"Java\",\n      \"deadline\": \"2030-06-30\",\n      \"status\": \"PUBLISHED\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 20,\n  \"totalElements\": 1,\n  \"totalPages\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Detail offre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/offers/{{offerId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/offers/{{offerId}}"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"companyId\": 2,\n  \"companyName\": \"Entreprise fictive\",\n  \"title\": \"Stage Java PFE\",\n  \"description\": \"Developpement backend fictif\",\n  \"location\": \"Ville fictive\",\n  \"specialization\": \"Java\",\n  \"deadline\": \"2030-06-30\",\n  \"status\": \"PUBLISHED\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Deposer ou remplacer CV",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/resumes/me",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "",
+                  "description": "Selectionner un CV PDF valide, au plus 5 Mo."
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": "{{baseUrl}}/api/resumes/me",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": "",
+                      "description": "Selectionner un CV PDF valide, au plus 5 Mo."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"studentId\": 1,\n  \"originalName\": \"cv.pdf\",\n  \"size\": 1024,\n  \"updatedAt\": \"2026-12-26T00:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Supprimer CV",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/resumes/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 204",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": "{{baseUrl}}/api/resumes/me"
+              },
+              "status": "No Content",
+              "code": 204,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Postuler",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/applications",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"offerId\": {{offerId}},\n  \"motivation\": \"Projet de fin des etudes\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.environment.set('applicationId', pm.response.json().id);",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 201",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/applications",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"offerId\": \"{{offerId}}\",\n  \"motivation\": \"Projet de fin des etudes\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"studentId\": 1,\n  \"offerId\": 1,\n  \"motivation\": \"Projet de fin des etudes\",\n  \"status\": \"PENDING\",\n  \"createdAt\": \"2026-12-26T00:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Retirer candidature",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/applications/{{applicationId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"WITHDRAWN\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/applications/{{applicationId}}/status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"WITHDRAWN\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"studentId\": 1,\n  \"offerId\": 1,\n  \"motivation\": \"Projet de fin des etudes\",\n  \"status\": \"WITHDRAWN\",\n  \"createdAt\": \"2026-12-26T00:00:00Z\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Entreprise",
+      "item": [
+        {
+          "name": "Mon profil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/companies/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/companies/me"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 2,\n  \"email\": \"company@example.invalid\",\n  \"name\": \"Profil fictif\",\n  \"role\": \"COMPANY\",\n  \"status\": \"ACTIVE\",\n  \"profile\": {\n    \"sector\": \"IT\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Modifier le profil",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/companies/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Profil fictif\",\n  \"school\": \"Ecole fictive\",\n  \"specialization\": \"Java\",\n  \"sector\": \"IT\",\n  \"website\": \"https://example.invalid\",\n  \"department\": \"Informatique\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/companies/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Profil fictif\",\n  \"school\": \"Ecole fictive\",\n  \"specialization\": \"Java\",\n  \"sector\": \"IT\",\n  \"website\": \"https://example.invalid\",\n  \"department\": \"Informatique\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 2,\n  \"email\": \"company@example.invalid\",\n  \"name\": \"Profil fictif\",\n  \"role\": \"COMPANY\",\n  \"status\": \"ACTIVE\",\n  \"profile\": {\n    \"sector\": \"IT\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Creer offre (soumission automatique)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/offers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Stage Java PFE\",\n  \"description\": \"Developpement backend fictif\",\n  \"location\": \"Ville fictive\",\n  \"specialization\": \"Java\",\n  \"deadline\": \"{{offerDeadline}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.environment.set('offerId', pm.response.json().id);",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 201",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/offers",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Stage Java PFE\",\n  \"description\": \"Developpement backend fictif\",\n  \"location\": \"Ville fictive\",\n  \"specialization\": \"Java\",\n  \"deadline\": \"{{offerDeadline}}\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"companyId\": 2,\n  \"companyName\": \"Entreprise fictive\",\n  \"title\": \"Stage Java PFE\",\n  \"description\": \"Developpement backend fictif\",\n  \"location\": \"Ville fictive\",\n  \"specialization\": \"Java\",\n  \"deadline\": \"2030-06-30\",\n  \"status\": \"PUBLISHED\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mes offres",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/offers?mine=true"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/offers?mine=true"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"content\": [\n    {\n      \"id\": 1,\n      \"companyId\": 2,\n      \"companyName\": \"Entreprise fictive\",\n      \"title\": \"Stage Java PFE\",\n      \"description\": \"Developpement backend fictif\",\n      \"location\": \"Ville fictive\",\n      \"specialization\": \"Java\",\n      \"deadline\": \"2030-06-30\",\n      \"status\": \"PUBLISHED\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 20,\n  \"totalElements\": 1,\n  \"totalPages\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Modifier offre (nouvelle validation requise)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/offers/{{offerId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Stage Java PFE\",\n  \"description\": \"Developpement backend fictif\",\n  \"location\": \"Ville fictive\",\n  \"specialization\": \"Java\",\n  \"deadline\": \"{{offerDeadline}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/offers/{{offerId}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Stage Java PFE\",\n  \"description\": \"Developpement backend fictif\",\n  \"location\": \"Ville fictive\",\n  \"specialization\": \"Java\",\n  \"deadline\": \"{{offerDeadline}}\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"companyId\": 2,\n  \"companyName\": \"Entreprise fictive\",\n  \"title\": \"Stage Java PFE\",\n  \"description\": \"Developpement backend fictif\",\n  \"location\": \"Ville fictive\",\n  \"specialization\": \"Java\",\n  \"deadline\": \"2030-06-30\",\n  \"status\": \"PUBLISHED\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Resoumettre offre refusee",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/offers/{{offerId}}/submit"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": "{{baseUrl}}/api/offers/{{offerId}}/submit"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"companyId\": 2,\n  \"companyName\": \"Entreprise fictive\",\n  \"title\": \"Stage Java PFE\",\n  \"description\": \"Developpement backend fictif\",\n  \"location\": \"Ville fictive\",\n  \"specialization\": \"Java\",\n  \"deadline\": \"2030-06-30\",\n  \"status\": \"PUBLISHED\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Fermer offre",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/offers/{{offerId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CLOSED\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/offers/{{offerId}}/status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"CLOSED\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"companyId\": 2,\n  \"companyName\": \"Entreprise fictive\",\n  \"title\": \"Stage Java PFE\",\n  \"description\": \"Developpement backend fictif\",\n  \"location\": \"Ville fictive\",\n  \"specialization\": \"Java\",\n  \"deadline\": \"2030-06-30\",\n  \"status\": \"CLOSED\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Supprimer offre sans candidature",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/offers/{{offerId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 204",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": "{{baseUrl}}/api/offers/{{offerId}}"
+              },
+              "status": "No Content",
+              "code": 204,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Decision candidature ACCEPTED",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/applications/{{applicationId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACCEPTED\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/applications/{{applicationId}}/status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"ACCEPTED\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"studentId\": 1,\n  \"offerId\": 1,\n  \"motivation\": \"Projet de fin des etudes\",\n  \"status\": \"ACCEPTED\",\n  \"createdAt\": \"2026-12-26T00:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Decision candidature REJECTED",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/applications/{{applicationId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"REJECTED\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/applications/{{applicationId}}/status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"REJECTED\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"studentId\": 1,\n  \"offerId\": 1,\n  \"motivation\": \"Projet de fin des etudes\",\n  \"status\": \"REJECTED\",\n  \"createdAt\": \"2026-12-26T00:00:00Z\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Encadrant",
+      "item": [
+        {
+          "name": "Mon profil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/supervisors/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/supervisors/me"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 3,\n  \"email\": \"supervisor@example.invalid\",\n  \"name\": \"Profil fictif\",\n  \"role\": \"SUPERVISOR\",\n  \"status\": \"ACTIVE\",\n  \"profile\": {\n    \"department\": \"IT\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Modifier le profil",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/supervisors/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Profil fictif\",\n  \"school\": \"Ecole fictive\",\n  \"specialization\": \"Java\",\n  \"sector\": \"IT\",\n  \"website\": \"https://example.invalid\",\n  \"department\": \"Informatique\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/supervisors/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Profil fictif\",\n  \"school\": \"Ecole fictive\",\n  \"specialization\": \"Java\",\n  \"sector\": \"IT\",\n  \"website\": \"https://example.invalid\",\n  \"department\": \"Informatique\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 3,\n  \"email\": \"supervisor@example.invalid\",\n  \"name\": \"Profil fictif\",\n  \"role\": \"SUPERVISOR\",\n  \"status\": \"ACTIVE\",\n  \"profile\": {\n    \"department\": \"IT\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mes etudiants",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/supervisors/me/students"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/supervisors/me/students"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"content\": [\n    {\n      \"id\": 1,\n      \"email\": \"student@example.invalid\",\n      \"name\": \"Profil fictif\",\n      \"role\": \"STUDENT\",\n      \"status\": \"ACTIVE\",\n      \"profile\": {\n        \"school\": \"Ecole fictive\",\n        \"specialization\": \"Java\"\n      }\n    }\n  ],\n  \"page\": 0,\n  \"size\": 20,\n  \"totalElements\": 1,\n  \"totalPages\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Statut stage IN_PROGRESS",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/internships/{{internshipId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_PROGRESS\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/internships/{{internshipId}}/status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"IN_PROGRESS\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"studentId\": 1,\n  \"applicationId\": 1,\n  \"supervisorId\": 3,\n  \"status\": \"IN_PROGRESS\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Statut stage COMPLETED",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/internships/{{internshipId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/internships/{{internshipId}}/status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"studentId\": 1,\n  \"applicationId\": 1,\n  \"supervisorId\": 3,\n  \"status\": \"COMPLETED\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Ajouter observation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/internships/{{internshipId}}/follow-ups",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observation\": \"Avancement satisfaisant\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 201",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/internships/{{internshipId}}/follow-ups",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"observation\": \"Avancement satisfaisant\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"internshipId\": 1,\n  \"authorId\": 3,\n  \"observation\": \"Avancement satisfaisant\",\n  \"createdAt\": \"2026-12-26T00:00:00Z\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Administrateur",
+      "item": [
+        {
+          "name": "Rechercher utilisateurs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/users?q=example&role=STUDENT&status=PENDING"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/admin/users?q=example&role=STUDENT&status=PENDING"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"content\": [\n    {\n      \"id\": 1,\n      \"email\": \"student@example.invalid\",\n      \"name\": \"Profil fictif\",\n      \"role\": \"STUDENT\",\n      \"status\": \"ACTIVE\",\n      \"profile\": {\n        \"school\": \"Ecole fictive\",\n        \"specialization\": \"Java\"\n      }\n    }\n  ],\n  \"page\": 0,\n  \"size\": 20,\n  \"totalElements\": 1,\n  \"totalPages\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Statut compte ACTIVE",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/users/{{studentId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACTIVE\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/users/{{studentId}}/status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"ACTIVE\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"email\": \"student@example.invalid\",\n  \"name\": \"Profil fictif\",\n  \"role\": \"STUDENT\",\n  \"status\": \"ACTIVE\",\n  \"profile\": {\n    \"school\": \"Ecole fictive\",\n    \"specialization\": \"Java\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Statut compte REJECTED",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/users/{{studentId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"REJECTED\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/users/{{studentId}}/status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"REJECTED\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"email\": \"student@example.invalid\",\n  \"name\": \"Profil fictif\",\n  \"role\": \"STUDENT\",\n  \"status\": \"REJECTED\",\n  \"profile\": {\n    \"school\": \"Ecole fictive\",\n    \"specialization\": \"Java\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Statut compte DISABLED",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/users/{{studentId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"DISABLED\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/users/{{studentId}}/status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"DISABLED\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"email\": \"student@example.invalid\",\n  \"name\": \"Profil fictif\",\n  \"role\": \"STUDENT\",\n  \"status\": \"DISABLED\",\n  \"profile\": {\n    \"school\": \"Ecole fictive\",\n    \"specialization\": \"Java\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Creer encadrant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/supervisors",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"supervisor@example.invalid\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Encadrant fictif\",\n  \"role\": \"SUPERVISOR\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.environment.set('supervisorId', pm.response.json().id);",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 201",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/supervisors",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"supervisor@example.invalid\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Encadrant fictif\",\n  \"role\": \"SUPERVISOR\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 3,\n  \"email\": \"supervisor@example.invalid\",\n  \"name\": \"Profil fictif\",\n  \"role\": \"SUPERVISOR\",\n  \"status\": \"ACTIVE\",\n  \"profile\": {\n    \"department\": \"IT\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Toutes les offres",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/offers"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/admin/offers"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"content\": [\n    {\n      \"id\": 1,\n      \"companyId\": 2,\n      \"companyName\": \"Entreprise fictive\",\n      \"title\": \"Stage Java PFE\",\n      \"description\": \"Developpement backend fictif\",\n      \"location\": \"Ville fictive\",\n      \"specialization\": \"Java\",\n      \"deadline\": \"2030-06-30\",\n      \"status\": \"PUBLISHED\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 20,\n  \"totalElements\": 1,\n  \"totalPages\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Valider offre PUBLISHED",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/offers/{{offerId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"PUBLISHED\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/offers/{{offerId}}/status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"PUBLISHED\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"companyId\": 2,\n  \"companyName\": \"Entreprise fictive\",\n  \"title\": \"Stage Java PFE\",\n  \"description\": \"Developpement backend fictif\",\n  \"location\": \"Ville fictive\",\n  \"specialization\": \"Java\",\n  \"deadline\": \"2030-06-30\",\n  \"status\": \"PUBLISHED\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Valider offre REJECTED",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/offers/{{offerId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"REJECTED\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/offers/{{offerId}}/status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"REJECTED\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"companyId\": 2,\n  \"companyName\": \"Entreprise fictive\",\n  \"title\": \"Stage Java PFE\",\n  \"description\": \"Developpement backend fictif\",\n  \"location\": \"Ville fictive\",\n  \"specialization\": \"Java\",\n  \"deadline\": \"2030-06-30\",\n  \"status\": \"REJECTED\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Toutes les candidatures",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/applications"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/admin/applications"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"content\": [\n    {\n      \"id\": 1,\n      \"studentId\": 1,\n      \"offerId\": 1,\n      \"motivation\": \"Projet de fin des etudes\",\n      \"status\": \"PENDING\",\n      \"createdAt\": \"2026-12-26T00:00:00Z\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 20,\n  \"totalElements\": 1,\n  \"totalPages\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Affecter encadrant",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/internships/{{internshipId}}/supervisor",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supervisorId\": {{supervisorId}}\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/internships/{{internshipId}}/supervisor",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"supervisorId\": \"{{supervisorId}}\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"studentId\": 1,\n  \"applicationId\": 1,\n  \"supervisorId\": 3,\n  \"status\": \"NOT_STARTED\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Statistiques",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/statistics"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/admin/statistics"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"students\": 1,\n  \"companies\": 1,\n  \"supervisors\": 1,\n  \"publishedOffers\": 1,\n  \"applications\": 1,\n  \"acceptedApplications\": 1,\n  \"rejectedApplications\": 0,\n  \"ongoingInternships\": 0,\n  \"completedInternships\": 0\n}"
+            }
+          ]
+        },
+        {
+          "name": "Valider le compte entreprise",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/users/{{companyId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACTIVE\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/users/{{studentId}}/status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"ACTIVE\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"email\": \"student@example.invalid\",\n  \"name\": \"Profil fictif\",\n  \"role\": \"STUDENT\",\n  \"status\": \"ACTIVE\",\n  \"profile\": {\n    \"school\": \"Ecole fictive\",\n    \"specialization\": \"Java\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Exploitation",
+      "item": [
+        {
+          "name": "Actuator health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/actuator/health",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/actuator/health"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"UP\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Actuator health/liveness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/actuator/health/liveness",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/actuator/health/liveness"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"UP\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Actuator health/readiness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/actuator/health/readiness",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/actuator/health/readiness"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"UP\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Actuator info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/actuator/info",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pas de secrets dans la reponse',()=>{if(pm.response.headers.get('Content-Type')?.includes('application/json')) {const b=pm.response.json(); pm.expect(b).not.to.have.property('passwordHash'); pm.expect(b).not.to.have.property('password');}});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Exemple 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/actuator/info"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(!pm.environment.get('offerDeadline')) { const d=new Date(); d.setUTCMonth(d.getUTCMonth()+1); pm.environment.set('offerDeadline',d.toISOString().slice(0,10)); }"
+        ]
+      }
+    }
+  ]
+}

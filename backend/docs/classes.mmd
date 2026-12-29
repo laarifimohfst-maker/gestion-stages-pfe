@@ -1,0 +1,43 @@
+classDiagram
+direction LR
+class User {
+  Long id
+  String email
+  String passwordHash
+  Role role
+  AccountStatus status
+  long tokenVersion
+}
+class StudentProfile
+class CompanyProfile
+class SupervisorProfile
+class InternshipOffer {
+  OfferStatus status
+  LocalDate deadline
+}
+class Application {
+  ApplicationStatus status
+}
+class Internship {
+  InternshipStatus status
+  Long activeStudentId
+}
+class InternshipFollowUp {
+  String observation
+}
+class Resume {
+  String storageKey
+  long size
+}
+User "1" -- "0..1" StudentProfile
+User "1" -- "0..1" CompanyProfile
+User "1" -- "0..1" SupervisorProfile
+User "1" -- "*" InternshipOffer : entreprise
+User "1" -- "*" Application : etudiant
+InternshipOffer "1" -- "*" Application
+Application "1" -- "0..1" Internship
+User "1" -- "*" Internship : etudiant
+User "0..1" -- "*" Internship : encadrant
+Internship "1" -- "*" InternshipFollowUp
+User "1" -- "*" InternshipFollowUp : auteur
+User "1" -- "0..1" Resume
